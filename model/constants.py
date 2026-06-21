@@ -17,8 +17,7 @@ GAUGE_METRICS, METRIC_COLUMNS_AVGTIME, METRIC_REASONS_AVGTIME.
 """
 
 GAUGE_METRICS = [
-    'GetGroupsAvgTime', 'ThreadsBlocked', 'ThreadsWaiting', 'ThreadsTimedWaiting',
-    'GcTimeMillisConcurrentMarkSweep', 'CallQueueLength',
+    'GetGroupsAvgTime', 'CallQueueLength',
     'RpcProcessingTimeAvgTime', 'RpcQueueTimeAvgTime', 'CreateAvgTime',
     'MkdirsAvgTime', 'DeleteAvgTime', 'RenameAvgTime', 'Rename2AvgTime',
     'CompleteAvgTime', 'GetFileInfoAvgTime', 'GetBlockLocationsAvgTime',
@@ -30,8 +29,7 @@ GAUGE_METRICS = [
 ]
 
 METRIC_COLUMNS_AVGTIME = [
-    'GetGroupsAvgTime', 'ThreadsBlocked', 'ThreadsWaiting', 'ThreadsTimedWaiting',
-    'GcTimeMillisConcurrentMarkSweep', 'CallQueueLength',
+    'GetGroupsAvgTime', 'CallQueueLength',
     'RpcProcessingTimeAvgTime', 'RpcQueueTimeAvgTime',
     'CreateAvgTime', 'MkdirsAvgTime', 'DeleteAvgTime', 'RenameAvgTime',
     'Rename2AvgTime', 'CompleteAvgTime', 'GetFileInfoAvgTime', 'GetBlockLocationsAvgTime',
@@ -49,15 +47,6 @@ METRIC_REASONS_AVGTIME = {
             'Slowness in external authentication systems (LDAP, Kerberos)',
             'NameNode under heavy load, delaying group lookups',
             'Network latency to authentication servers',
-        ],
-    },
-    'GcTimeMillisConcurrentMarkSweep': {
-        'description': 'Time spent in Concurrent Mark Sweep garbage collection (major GC) per minute',
-        'high_impact': 'Frequent or long major GC pauses ("Stop-the-World" events) occurring in the last minute.',
-        'possible_causes': [
-            'Insufficient NameNode heap memory (-Xmx JVM argument) leading to aggressive major GCs',
-            'Memory leaks or excessive long-lived objects holding onto memory',
-            'Too many in-memory objects (e.g., many small files in HDFS namespace) putting pressure on old generation heap',
         ],
     },
     'CallQueueLength': {
@@ -87,32 +76,6 @@ METRIC_REASONS_AVGTIME = {
             'NameNode handler threads are saturated/busy',
             'Sudden spikes in client requests',
             'Slow processing of previous requests leading to backlog',
-        ],
-    },
-    'ThreadsBlocked': {
-        'description': 'Number of threads in a blocked state',
-        'high_impact': 'Threads are waiting for a monitor lock to enter a synchronized block/method.',
-        'possible_causes': [
-            'Lock contention within NameNode code',
-            'Deadlocks (rare but possible)',
-            'Slow I/O operations causing threads to block',
-        ],
-    },
-    'ThreadsWaiting': {
-        'description': 'Number of threads in a waiting state (indefinite wait)',
-        'high_impact': 'Threads are waiting indefinitely for another thread to perform a particular action.',
-        'possible_causes': [
-            'Internal synchronization issues',
-            'Resource starvation',
-            'Waiting on external services',
-        ],
-    },
-    'ThreadsTimedWaiting': {
-        'description': 'Number of threads in a timed waiting state (wait for a specified time)',
-        'high_impact': 'Threads are waiting for a specified period for an action.',
-        'possible_causes': [
-            'Expected behavior during certain operations (e.g., polling)',
-            'Could indicate delays if timed waits are excessively long or frequent.',
         ],
     },
     'RenameAvgTime': {

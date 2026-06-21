@@ -18,8 +18,7 @@
 
 // ===== Constants =====
 const ALL_METRICS = [
-  "GetGroupsAvgTime", "ThreadsBlocked", "ThreadsWaiting", "ThreadsTimedWaiting",
-  "GcTimeMillisConcurrentMarkSweep", "CallQueueLength",
+  "GetGroupsAvgTime", "CallQueueLength",
   "RpcProcessingTimeAvgTime", "RpcQueueTimeAvgTime",
   "CreateAvgTime", "MkdirsAvgTime", "DeleteAvgTime", "RenameAvgTime",
   "Rename2AvgTime", "CompleteAvgTime", "GetFileInfoAvgTime", "GetBlockLocationsAvgTime",
@@ -28,7 +27,7 @@ const ALL_METRICS = [
   "GetSnapshotDiffReportAvgTime", "GetSnapshotDiffReportListingAvgTime",
   "GetDatanodeReportAvgTime", "GetDatanodeStorageReportAvgTime",
 ];
-const DEFAULT_METRICS = ["RpcProcessingTimeAvgTime", "RpcQueueTimeAvgTime", "ThreadsBlocked"];
+const DEFAULT_METRICS = ["RpcProcessingTimeAvgTime", "RpcQueueTimeAvgTime", "CallQueueLength"];
 
 // ===== DOM refs =====
 const baselineFromInput = document.getElementById("baseline-from");
@@ -334,6 +333,8 @@ function renderReport(data, from_ts, to_ts) {
     `${from_ts.replace("T"," ")} → ${to_ts.replace("T"," ")}`;
   showSection(summarySection);
 
+  renderErrorPercentiles(data.error_percentiles);
+
   if (data.reconstruction_error_chart) {
     reconImg.src = "data:image/png;base64," + data.reconstruction_error_chart;
     showSection(reconSection);
@@ -347,6 +348,29 @@ function renderReport(data, from_ts, to_ts) {
   anomalySortState = { column: null, asc: true };
   renderAnomalyTable();
   showSection(anomalySection);
+}
+
+// ===== Reconstruction Error Percentiles =====
+function formatError(v) {
+  if (v == null || Number.isNaN(v)) return "—";
+  const abs = Math.abs(v);
+  // Use compact scientific notation for the very large/small errors this model produces.
+  if (abs !== 0 && (abs >= 1e6 || abs < 1e-3)) return v.toExponential(3);
+  return v.toLocaleString(undefined, { maximumFractionDigits: 4 });
+}
+
+function renderErrorPercentiles(p) {
+  const strip = document.getElementById("error-percentiles");
+  if (!p) {
+    strip.classList.add("hidden");
+    return;
+  }
+  document.getElementById("pct-min").textContent    = formatError(p.min);
+  document.getElementById("pct-25").textContent     = formatError(p.p25);
+  document.getElementById("pct-median").textContent = formatError(p.median);
+  document.getElementById("pct-75").textContent     = formatError(p.p75);
+  document.getElementById("pct-max").textContent    = formatError(p.max);
+  strip.classList.remove("hidden");
 }
 
 // ===== Anomaly Table =====

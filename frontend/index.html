@@ -180,6 +180,13 @@
     <section id="recon-section" class="card chart-card hidden">
       <h2>Reconstruction Error — Analysis Window</h2>
       <p class="card-subtitle">Each point is a 30-step sequence starting at that timestamp. Points above the red dashed threshold are flagged as anomalies. The threshold was learned from the baseline window.</p>
+      <div id="error-percentiles" class="percentile-strip hidden">
+        <div class="percentile-cell"><span class="percentile-label">Min (0th)</span><span class="percentile-value" id="pct-min">—</span></div>
+        <div class="percentile-cell"><span class="percentile-label">25th</span><span class="percentile-value" id="pct-25">—</span></div>
+        <div class="percentile-cell"><span class="percentile-label">Median (50th)</span><span class="percentile-value" id="pct-median">—</span></div>
+        <div class="percentile-cell"><span class="percentile-label">75th</span><span class="percentile-value" id="pct-75">—</span></div>
+        <div class="percentile-cell"><span class="percentile-label">Max (100th)</span><span class="percentile-value" id="pct-max">—</span></div>
+      </div>
       <div class="chart-wrapper">
         <img id="recon-img" src="" alt="Reconstruction error chart" />
       </div>

@@ -35,7 +35,7 @@ class ReportRequest(BaseModel):
     key_metrics: list[str] = [
         "RpcProcessingTimeAvgTime",
         "RpcQueueTimeAvgTime",
-        "ThreadsBlocked",
+        "CallQueueLength",
     ]
     threshold_override: float | None = None
 
@@ -80,6 +80,7 @@ def generate_report(req: ReportRequest):
         "anomaly_count": result["anomaly_count"],
         "threshold": result["threshold"],
         "model_threshold": result.get("model_threshold", result["threshold"]),
+        "error_percentiles": result.get("error_percentiles"),
         "reconstruction_error_chart": recon_chart,
         "metrics_chart": metrics_chart,
         "anomalies": result["anomaly_list"],

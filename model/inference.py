@@ -100,9 +100,15 @@ def explain_anomaly(sequence_scaled, reconstructed_sequence_scaled,
     # Skip metrics where both actual and peak are zero — high impact is just scaled-space artifact.
     ZERO_EPS = 1e-6
     # Skip metrics with negligible range — high impact is MinMaxScaler artifact.
-    THREAD_METRICS = {"ThreadsWaiting", "ThreadsBlocked", "ThreadsTimedWaiting"}
     min_range = app_config.EXPLANATION_MIN_RANGE
-    min_range_thread = app_config.EXPLANATION_MIN_RANGE_THREAD
+
+    # Sort by peak (desc) so metrics with real spikes appear first; ties broken by score.
+    def _sort_key(item):
+        name, sc = item
+        pk = (peak_in_window or {}).get(name)
+        return (-(float(pk) if pk is not None and isinstance(pk, (int, float)) else 0), -sc)
+
+    top_contributing_metrics = sorted(top_contributing_metrics, key=_sort_key)
 
     for metric_name, score in top_contributing_metrics:
         reason_info = metric_reasons.get(metric_name, {})
@@ -122,8 +128,7 @@ def explain_anomaly(sequence_scaled, reconstructed_sequence_scaled,
 
         range_val = range_in_window.get(metric_name) if range_in_window else None
         if range_val is not None and isinstance(range_val, (int, float)):
-            threshold = min_range_thread if metric_name in THREAD_METRICS else min_range
-            if float(range_val) < threshold:
+            if float(range_val) < min_range:
                 continue  # Don't list metrics that barely changed
 
         entry = {
@@ -251,7 +256,20 @@ def score_window(from_ts, to_ts, threshold_override: float | None = None) -> dic
         "anomaly_list": anomaly_list,
         "total_scored": len(mse),
         "anomaly_count": len(anomaly_list),
+        "error_percentiles": _error_percentiles(mse),
     }
+
+
+def _error_percentiles(mse) -> dict | None:
+    """
+    Five-number summary of reconstruction errors across the scored window:
+    Min (0th), 25th, Median (50th), 75th, and Max (100th) percentile.
+    Returns None when there are no scored points.
+    """
+    if mse is None or len(mse) == 0:
+        return None
+    p0, p25, p50, p75, p100 = (float(v) for v in np.percentile(mse, [0, 25, 50, 75, 100]))
+    return {"min": p0, "p25": p25, "median": p50, "p75": p75, "max": p100}
 
 
 def score_pending() -> int:

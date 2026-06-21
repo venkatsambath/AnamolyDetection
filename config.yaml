@@ -1,6 +1,6 @@
 namenode:
   jmx_url: "http://localhost:9870/jmx"
-  poll_interval_seconds: 10
+  poll_interval_seconds: 15
 
 scheduler:
   process_interval_seconds: 60
@@ -14,9 +14,7 @@ model:
   batch_size: 32
   validation_split: 0.2
   anomaly_threshold_percentile: 95
-  # Min range (max-min) in window to list a metric in anomaly explanation. Metrics below this are filtered.
-  explanation_min_range: 2.0
-  explanation_min_range_thread: 4.0   # Stricter for ThreadsWaiting, ThreadsBlocked, ThreadsTimedWaiting
+  explanation_min_range: 0
 
 database:
   url: "sqlite:///anomaly_detection.db"

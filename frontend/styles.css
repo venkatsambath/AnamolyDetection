@@ -293,6 +293,24 @@ input[type="datetime-local"]:focus { border-color: var(--accent); }
 .summary-value.small { font-size: 0.85rem; line-height: 1.5; }
 .anomaly-card .summary-value { color: var(--danger); }
 
+/* ===== Reconstruction Error Percentiles ===== */
+.percentile-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.75rem;
+  margin: 0.5rem 0 1.25rem;
+}
+.percentile-cell {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+  text-align: center;
+}
+.percentile-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.percentile-value { font-size: 1.1rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+
 /* ===== Chart Cards ===== */
 .chart-wrapper img { width: 100%; border-radius: 6px; display: block; }
 
