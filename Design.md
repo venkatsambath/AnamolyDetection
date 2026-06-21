@@ -93,8 +93,6 @@ AnamolyDetection/
 | **File operations** | `CreateAvgTime`, `DeleteAvgTime`, `RenameAvgTime`, `MkdirsAvgTime`, `CompleteAvgTime`, `GetFileInfoAvgTime`, `GetBlockLocationsAvgTime`, `GetListingAvgTime`, `GetContentSummaryAvgTime`, `FsyncAvgTime`, `ConcatAvgTime` |
 | **Snapshot ops** | `CreateSnapshotAvgTime`, `DeleteSnapshotAvgTime`, `RenameSnapshotAvgTime`, `GetSnapshotDiffReportAvgTime`, `GetSnapshotDiffReportListingAvgTime` |
 | **DataNode ops** | `GetDatanodeReportAvgTime`, `GetDatanodeStorageReportAvgTime` |
-| **JVM threads** | `ThreadsBlocked`, `ThreadsWaiting`, `ThreadsTimedWaiting` |
-| **Garbage collection** | `GcTimeMillisParNew`, `GcTimeMillisConcurrentMarkSweep` |
 | **Auth / queue** | `GetGroupsAvgTime`, `CallQueueLength` |
 
 ---

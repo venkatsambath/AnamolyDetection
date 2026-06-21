@@ -33,8 +33,6 @@ logger = logging.getLogger(__name__)
 
 # Columns that must ALL be non-(-1) for a row to be accepted — same guard as original
 REQUIRED_COLUMNS = [
-    "ThreadsBlocked", "ThreadsWaiting", "ThreadsTimedWaiting",
-    "GcTimeMillisParNew", "GcTimeMillisConcurrentMarkSweep",
     "CallQueueLength", "RpcProcessingTimeAvgTime", "RpcQueueTimeAvgTime",
     "GetGroupsAvgTime",
     "CreateAvgTime", "MkdirsAvgTime", "DeleteAvgTime", "RenameAvgTime",
@@ -96,8 +94,6 @@ def _parse_beans(beans: list) -> dict | None:
 
     # --- original Stage 2 variable initialisation (preserved verbatim) ---
     timestamp = ""
-    ThreadsBlocked = ThreadsWaiting = ThreadsTimedWaiting = -1
-    GcTimeMillisParNew = GcTimeMillisConcurrentMarkSweep = -1
     CallQueueLength = RpcProcessingTimeAvgTime = RpcQueueTimeAvgTime = -1
     GetGroupsAvgTime = -1
     CreateAvgTime = MkdirsAvgTime = DeleteAvgTime = RenameAvgTime = Rename2AvgTime = CompleteAvgTime = -1
@@ -110,17 +106,6 @@ def _parse_beans(beans: list) -> dict | None:
     # --- original Stage 2 section parsing loop (port-agnostic) ---
     for section in beans:
         try:
-            if section["name"] == "Hadoop:service=NameNode,name=JvmMetrics":
-                ThreadsBlocked = json.loads(str(section["ThreadsBlocked"]))
-                ThreadsWaiting = json.loads(str(section["ThreadsWaiting"]))
-                ThreadsTimedWaiting = json.loads(str(section["ThreadsTimedWaiting"]))
-                # ParNew/CMS specific (CDH 5 / CMS GC clusters).
-                # G1GC clusters (CDH 6+, Java 11) expose GcTimeMillis + GcCount instead.
-                # Fall back to GcTimeMillis for ParNew and 0 for CMS so rows are not skipped.
-                gc_total = json.loads(str(section.get("GcTimeMillis", 0)))
-                GcTimeMillisParNew = json.loads(str(section.get("GcTimeMillisParNew", gc_total)))
-                GcTimeMillisConcurrentMarkSweep = json.loads(str(section.get("GcTimeMillisConcurrentMarkSweep", 0)))
-
             if section["name"] == "Hadoop:service=NameNode,name=UgiMetrics":
                 GetGroupsAvgTime = json.loads(str(section["GetGroupsAvgTime"]))
 
@@ -166,11 +151,6 @@ def _parse_beans(beans: list) -> dict | None:
 
     # --- original Stage 2 skip-row condition (preserved verbatim) ---
     row_values = {
-        "ThreadsBlocked": ThreadsBlocked,
-        "ThreadsWaiting": ThreadsWaiting,
-        "ThreadsTimedWaiting": ThreadsTimedWaiting,
-        "GcTimeMillisParNew": GcTimeMillisParNew,
-        "GcTimeMillisConcurrentMarkSweep": GcTimeMillisConcurrentMarkSweep,
         "CallQueueLength": CallQueueLength,
         "RpcProcessingTimeAvgTime": RpcProcessingTimeAvgTime,
         "RpcQueueTimeAvgTime": RpcQueueTimeAvgTime,

@@ -47,11 +47,6 @@ class ProcessedMetric(Base):
     scored = Column(Boolean, default=False, index=True)
 
     # Shared / JVM metrics
-    ThreadsBlocked = Column(Float)
-    ThreadsWaiting = Column(Float)
-    ThreadsTimedWaiting = Column(Float)
-    GcTimeMillisParNew = Column(Float)
-    GcTimeMillisConcurrentMarkSweep = Column(Float)
     CallQueueLength = Column(Float)
     RpcProcessingTimeAvgTime = Column(Float)
     RpcQueueTimeAvgTime = Column(Float)
